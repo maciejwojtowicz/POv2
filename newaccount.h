@@ -21,16 +21,17 @@ public:
 
 private slots:
     void on_pushButton_2_clicked();
-
     void on_pushButton_clicked();
-
     void on_pushButton_3_clicked();
 
 private:
     Ui::newAccount *ui;
 
-    QString hashedPassword;
-
+    QByteArray hashedPassword;
+    QString empty  = "";
+    QString login;
+    QString key;
+    QString repKey;
     bool passwordVisible = false;
     void sendLogin();
 };

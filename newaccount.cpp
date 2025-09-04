@@ -11,8 +11,7 @@
 #include <QMessageBox>
 
 newAccount::newAccount(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::newAccount)
+    : QWidget(parent), ui(new Ui::newAccount)
 {
     ui -> setupUi(this);
     ui -> lineEdit_2 -> setEchoMode(QLineEdit::Password);
@@ -45,10 +44,9 @@ void newAccount::on_pushButton_2_clicked()
 
 void newAccount::on_pushButton_clicked()
 {
-    QString empty  = "";
-    QString login  = ui -> lineEdit_1 -> text();
-    QString key    = ui -> lineEdit_2 -> text();
-    QString repKey = ui -> lineEdit_3 -> text();
+    login  = ui -> lineEdit_1 -> text();
+    key    = ui -> lineEdit_2 -> text();
+    repKey = ui -> lineEdit_3 -> text();
 
     if (login.isEmpty())                                {QMessageBox::critical(nullptr, "Błąd!", "Podaj login!");                       return;}
     if (key.isEmpty())                                  {QMessageBox::critical(nullptr, "Błąd!", "Wpisz klucz!");                       return;}
@@ -57,11 +55,12 @@ void newAccount::on_pushButton_clicked()
     qDebug() << "key == repkey";
 
     encrypt first;
-    hashedPassword = first.makeKey(key);
+    hashedPassword = first.makeKey(key).toHex();
 
     dataBase dB(login);
     if (!dB.create())                                   {QMessageBox::critical(nullptr, "Błąd!", "Nie udało się utworzyć bazy danych!");return;}
-    if (!dB.write (empty, empty, hashedPassword, empty)){QMessageBox::critical(nullptr, "Błąd!", "Nie udało się dodać klucza!");        return;}
+    if (!dB.write (empty, empty, hashedPassword, empty, empty))
+                                                        {QMessageBox::critical(nullptr, "Błąd!", "Nie udało się dodać klucza!");        return;}
 
     this -> close();
     realMainWindow *w = new realMainWindow(login);

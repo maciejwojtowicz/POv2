@@ -11,6 +11,8 @@ class dataBase
     friend class realMainWindow;
     friend class addPassword;
     friend class MainWindow;
+    friend class accountInfo;
+    friend class authorize;
 
 public:
     dataBase(QString &l);
@@ -20,14 +22,16 @@ private:
     QString key;
     QString id1Password;
 
-    QString searchPassword(int &id);
+    QByteArray searchPassword(int &id);
+    QString search(int &id, QString &what);
 
     QSqlDatabase db;
 
     bool open();
     bool create();
-    bool write(QString &name, QString &login, QString &password, QString &URL);
-    bool authorize(QString &cinPassword);
+    bool write(QString &name, QString &login, QByteArray &password, QString &URL, QString info);
+    void deleteAccount();
+    void deletePassword(int &id);
 };
 
 #endif // DATABASE_H

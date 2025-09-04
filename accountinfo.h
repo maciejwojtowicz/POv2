@@ -1,0 +1,37 @@
+#ifndef ACCOUNTINFO_H
+#define ACCOUNTINFO_H
+
+#include <QWidget>
+#include <QString>
+
+namespace Ui {
+class accountInfo;
+}
+
+class accountInfo : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit accountInfo(QString &l, QWidget *prevWidget = nullptr, QWidget *parent = nullptr);
+    ~accountInfo();
+
+private slots:
+    void on_pushButton_4_clicked();
+
+    void on_pushButton_2_clicked();
+
+    void on_pushButton_3_clicked();
+
+private:
+    Ui::accountInfo *ui;
+    QWidget *prev;
+
+    int keyID = 1;
+    QString login;
+    QString date = "Data_utworzenia";
+    QString hour = "Godzina";
+
+};
+
+#endif // ACCOUNTINFO_H

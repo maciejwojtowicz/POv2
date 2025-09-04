@@ -28,6 +28,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         addpassword.h addpassword.cpp addpassword.ui
         database.h database.cpp
         encrypt.h encrypt.cpp
+        accountinfo.h accountinfo.cpp accountinfo.ui
+        authorize.h authorize.cpp authorize.ui
+
     )
 
 else()

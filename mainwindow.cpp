@@ -10,8 +10,7 @@
 #include <QFile>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui -> setupUi(this);
     ui -> lineEdit_2 -> setEchoMode(QLineEdit::Password);
@@ -58,7 +57,7 @@ void MainWindow::on_pushButton_clicked()
     if (!QFile::exists(path))       {QMessageBox::critical(nullptr, "Błąd!", "Konto nie istnieje!");    return;}
 
     encrypt e;
-    hashedCinPassword = e.makeKey(cinPassword);
+    hashedCinPassword = e.makeKey(cinPassword).toHex();
     dataBase dB(cinLogin);
     dbKey = dB.searchPassword(keyId);
 
