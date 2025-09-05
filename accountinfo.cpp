@@ -4,9 +4,6 @@
 #include "database.h"
 #include "authorize.h"
 
-#include <QFileDialog>
-#include <QDir>
-
 
 accountInfo::accountInfo(QString &l, QWidget *prevWidget, QWidget *parent)
     : QWidget(parent), prev(prevWidget), ui(new Ui::accountInfo)
@@ -25,20 +22,33 @@ accountInfo::~accountInfo()
 }
 
 
-void accountInfo::on_pushButton_4_clicked()
+void accountInfo::on_cancel_clicked()
+{
+    this -> close();
+    this -> deleteLater();
+    prev -> show();
+    return;
+}
+
+void accountInfo::on_exportAccount_clicked()
+{
+    QFileDialog::getOpenFileName( this, "Wybierz plik", nullptr,  "Plik bazy danych (" + login + ".db)");
+    return;
+}
+
+void accountInfo::on_deleteAccount_clicked()
 {
     this -> hide();
-    prev -> show();
-}
+    authorize *au = new authorize(login, this);
+    au -> show();
 
-void accountInfo::on_pushButton_2_clicked()
-{
-    QString fileName = QFileDialog::getOpenFileName( this, "Wybierz plik", nullptr,  "Plik bazy danych (" + login + ".db)");
-}
-
-void accountInfo::on_pushButton_3_clicked()
-{
-    authorize *w = new authorize(login);
-    this -> close();
-    w -> show();
+    connect(au, &authorize::authorized, this, [this](bool verified){
+        if (verified){
+            dataBase dB(login);
+            dB.deleteAccount();
+            this -> close();
+            this -> deleteLater();
+            QMessageBox::information(nullptr, "Uwaga!", "Twoje konto zostało usunięte. Program się teraz wyłączy.");
+    }});
+    return;
 }

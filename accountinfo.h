@@ -3,6 +3,9 @@
 
 #include <QWidget>
 #include <QString>
+#include <QFileDialog>
+#include <QDir>
+#include <QMessageBox>
 
 namespace Ui {
 class accountInfo;
@@ -17,17 +20,17 @@ public:
     ~accountInfo();
 
 private slots:
-    void on_pushButton_4_clicked();
-
-    void on_pushButton_2_clicked();
-
-    void on_pushButton_3_clicked();
+    void on_cancel_clicked();
+    void on_exportAccount_clicked();
+    void on_deleteAccount_clicked();
 
 private:
     Ui::accountInfo *ui;
     QWidget *prev;
 
+    bool ver = false;
     int keyID = 1;
+
     QString login;
     QString date = "Data_utworzenia";
     QString hour = "Godzina";

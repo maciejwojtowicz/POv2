@@ -3,10 +3,15 @@
 
 #include <QString>
 #include <QSqlDatabase>
+#include <QDebug>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QFile>
+#include <QMessageBox>
+#include <QDateTime>
 
 class dataBase
 {
-    friend class encrypt;
     friend class newAccount;
     friend class realMainWindow;
     friend class addPassword;

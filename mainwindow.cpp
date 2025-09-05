@@ -6,8 +6,6 @@
 #include "encrypt.h"
 #include "realmainwindow.h"
 
-#include <QMessageBox>
-#include <QFile>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -22,31 +20,33 @@ MainWindow::~MainWindow()
 }
 
 
-void MainWindow::on_pushButton_2_clicked()
+void MainWindow::on_newAccount_clicked()
 {
     this -> close();
-    newAccount *w = new newAccount;
+    newAccount *w = new newAccount(this);
     w -> show();
+    return;
 }
 
-void MainWindow::on_pushButton_3_clicked()
+void MainWindow::on_showPassword_clicked()
 {
     passwordVisible = !passwordVisible;
 
     if (passwordVisible)
     {
         ui -> lineEdit_2 -> setEchoMode(QLineEdit::Normal);
-        ui -> pushButton_3 -> setText("Ukryj klucz");
+        ui -> showPassword -> setText("Ukryj klucz");
         return;
     } else
     {
         ui -> lineEdit_2 -> setEchoMode(QLineEdit::Password);
-        ui -> pushButton_3 -> setText("Pokaż klucz");
+        ui -> showPassword -> setText("Pokaż klucz");
         return;
     }
+    return;
 }
 
-void MainWindow::on_pushButton_clicked()
+void MainWindow::on_confirm_clicked()
 {
     cinLogin = ui -> lineEdit_1 -> text();
     cinPassword = ui -> lineEdit_2 -> text();

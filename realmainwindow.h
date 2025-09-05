@@ -7,6 +7,8 @@
 #include <QTableView>
 #include <QSqlError>
 #include <QDebug>
+#include <QClipboard>
+#include <QDateTime>
 
 namespace Ui {
 class realMainWindow;
@@ -22,25 +24,22 @@ public:
     ~realMainWindow();
 
 private slots:
-    void on_pushButton_clicked();
-    void on_pushButton_2_clicked();
-    void on_pushButton_3_clicked();
-
-    void on_pushButton_4_clicked();
-
-    void on_pushButton_5_clicked();
-
-    void on_pushButton_6_clicked();
+    void on_addPassword_clicked();
+    void on_refresh_clicked();
+    void on_copyPassword_clicked();
+    void on_aboutAcc_clicked();
+    void on_showInfo_clicked();
+    void on_deletePassword_clicked();
 
 private:
     Ui::realMainWindow *ui;
 
+    int  keyID = 1;
+    int  id;
+    void loadModel();
     void searchid();
-    int keyID = 1;
-    int id;
 
     QString login;
-
 };
 
 #endif // REALMAINWINDOW_H

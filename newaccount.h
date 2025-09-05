@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include <QString>
+#include <QDebug>
+#include <QMessageBox>
 
 namespace Ui {
 class newAccount;
@@ -13,19 +15,19 @@ class newAccount : public QWidget
     Q_OBJECT
 
     friend class dataBase;
-    friend class encrypt;
 
 public:
-    explicit newAccount(QWidget *parent = nullptr);
+    explicit newAccount(QWidget *prevWidget = nullptr, QWidget *parent = nullptr);
     ~newAccount();
 
 private slots:
-    void on_pushButton_2_clicked();
-    void on_pushButton_clicked();
-    void on_pushButton_3_clicked();
+    void on_showPassword_clicked();
+    void on_confirm_clicked();
+    void on_cancel_clicked();
 
 private:
     Ui::newAccount *ui;
+    QWidget *prev;
 
     QByteArray hashedPassword;
     QString empty  = "";

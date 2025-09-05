@@ -1,13 +1,5 @@
 #include "database.h"
 
-#include <QDebug>
-#include <QSqlDatabase>
-#include <QSqlQuery>
-#include <QSqlError>
-#include <QString>
-#include <QFile>
-#include <QMessageBox>
-#include <QDateTime>
 
 dataBase::dataBase(QString &l)
 {
@@ -95,8 +87,13 @@ void dataBase::deleteAccount()
         db.close();
         qDebug() << "Baza została zamknięta.";
     }
-    qDebug() << QFile::remove(dbfile);
-    qDebug() << "usunieto plik";
+
+    if (QFile::remove(dbfile)) {
+        qDebug() << "Usunięto plik bazy danych:" << dbfile;
+    } else {
+        qDebug() << "Nie udało się usunąć pliku:" << dbfile;
+    }
+    return;
 }
 
 void dataBase::deletePassword(int &id)
@@ -112,6 +109,7 @@ void dataBase::deletePassword(int &id)
     } else {
         qDebug() << "Usunięto rekord o id:" << id;
     }
+    return;
 }
 
 QByteArray dataBase::searchPassword(int &id)

@@ -1,6 +1,5 @@
 #include "encrypt.h"
 
-
 encrypt::encrypt()
 {
 
@@ -16,9 +15,9 @@ QByteArray encrypt::xorEncrypt(const QByteArray &data, const QByteArray &key)
 {
     QByteArray result;
 
-    for (int i = 0; i < data.size(); i++) {
+    for (int i = 0; i < data.size(); i++)
+    {
         result.append(data[i] ^ key[i % key.size()]);
     }
-
     return result;
 }

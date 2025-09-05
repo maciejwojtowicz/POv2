@@ -5,8 +5,6 @@
 #include "encrypt.h"
 #include "realmainwindow.h"
 
-#include <QMessageBox>
-
 
 addPassword::addPassword(QString &l, QWidget *prevWidget, QWidget *parent)
     : QWidget(parent) , prev(prevWidget) , ui(new Ui::addPassword)
@@ -24,7 +22,7 @@ addPassword::~addPassword()
 }
 
 
-void addPassword::on_pushButton_clicked()
+void addPassword::on_confirm_clicked()
 {
     name        = ui -> lineEdit_5 -> text();
     login       = ui -> lineEdit   -> text();
@@ -32,7 +30,6 @@ void addPassword::on_pushButton_clicked()
     repPassword = ui -> lineEdit_3 -> text();
     URL         = ui -> lineEdit_4 -> text();
     addInfo     = ui -> lineEdit_6 -> toPlainText();
-
 
     if (login.isEmpty())        {QMessageBox::critical(nullptr, "Błąd!", "Podaj login!");                     return;}
     if (password.isEmpty())     {QMessageBox::critical(nullptr, "Błąd!", "Podaj hasło!");                     return;}
@@ -45,35 +42,38 @@ void addPassword::on_pushButton_clicked()
     QByteArray xorPassword = e.xorEncrypt(password.toUtf8(), key.toUtf8());
 
     dB.write(name, login, xorPassword, URL, addInfo);
-
     qDebug() << "dodano haslo: " << xorPassword;
 
-    this -> close();
     realMainWindow *w = new realMainWindow(path);
     w -> show();
+    this -> close();
+    this -> deleteLater();
     return;
 }
 
-void addPassword::on_pushButton_2_clicked()
+void addPassword::on_showPassword_clicked()
 {
     passwordVisible = !passwordVisible;
 
     if (passwordVisible) {
         ui -> lineEdit_2 -> setEchoMode(QLineEdit::Normal);
         ui -> lineEdit_3 -> setEchoMode(QLineEdit::Normal);
-        ui -> pushButton_2 -> setText("Ukryj hasło");
+        ui -> showPassword -> setText("Ukryj hasło");
         return;
     }
     else {
         ui -> lineEdit_2 -> setEchoMode(QLineEdit::Password);
         ui -> lineEdit_3 -> setEchoMode(QLineEdit::Password);
-        ui -> pushButton_2 -> setText("Pokaż hasło");
+        ui -> showPassword -> setText("Pokaż hasło");
         return;
     }
+    return;
 }
 
-void addPassword::on_pushButton_3_clicked()
+void addPassword::on_cancel_clicked()
 {
-    this -> hide();
+    this -> close();
+    this -> deleteLater();
     prev -> show();
+    return;
 }

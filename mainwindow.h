@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include <QString>
+#include <QMessageBox>
+#include <QFile>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,9 +21,9 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_pushButton_2_clicked();
-    void on_pushButton_3_clicked();
-    void on_pushButton_clicked();
+    void on_newAccount_clicked();
+    void on_showPassword_clicked();
+    void on_confirm_clicked();
 
 private:
     int keyId = 1;

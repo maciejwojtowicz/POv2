@@ -4,10 +4,9 @@
 #include "database.h"
 #include "encrypt.h"
 
-#include <QMessageBox>
 
-authorize::authorize(QString &l, QWidget *parent)
-    : QWidget(parent), ui(new Ui::authorize)
+authorize::authorize(QString &l, QWidget *prevWidget, QWidget *parent)
+    : QWidget(parent) ,  prev(prevWidget) , ui(new Ui::authorize)
 {
     ui -> setupUi(this);
     ui -> lineEdit -> setEchoMode(QLineEdit::Password);
@@ -20,24 +19,25 @@ authorize::~authorize()
 }
 
 
-void authorize::on_pushButton_clicked()
+void authorize::on_showPassword_clicked()
 {
     passwordVisible = !passwordVisible;
 
     if (passwordVisible)
     {
         ui -> lineEdit -> setEchoMode(QLineEdit::Normal);
-        ui -> pushButton -> setText("Ukryj klucz");
+        ui -> showPassword -> setText("Ukryj klucz");
         return;
     } else
     {
         ui -> lineEdit -> setEchoMode(QLineEdit::Password);
-        ui -> pushButton -> setText("Pokaż klucz");
+        ui -> showPassword -> setText("Pokaż klucz");
         return;
     }
+    return;
 }
 
-bool authorize::on_pushButton_2_clicked()
+void authorize::on_confirm_clicked()
 {
     encrypt e;
     dataBase dB(path);
@@ -46,13 +46,19 @@ bool authorize::on_pushButton_2_clicked()
     QString hashedPassword = e.makeKey(cinPassword).toHex();
     QString dbKey = dB.searchPassword(keyID);
 
-    if (cinPassword.isEmpty())   {QMessageBox::critical(nullptr, "Błąd!", "Wpisz klucz!");           return false;}
-    if (dbKey != hashedPassword) {QMessageBox::critical(nullptr, "Błąd!", "Niepoprawny klucz!");     return false;}
+    if (cinPassword.isEmpty())   {QMessageBox::critical(nullptr, "Błąd!", "Wpisz klucz!");           return;}
+    if (dbKey != hashedPassword) {QMessageBox::critical(nullptr, "Błąd!", "Niepoprawny klucz!");     return;}
 
-    dB.deleteAccount();
-
-    QMessageBox::information(nullptr, "Uwaga!", "Twoje konto zostało usunięte. Program się teraz wyłączy.");
+    emit authorized(true);
     this -> close();
-    return true;
+    this -> deleteLater();
+    return;
 }
 
+void authorize::on_cancel_clicked()
+{
+    this -> close();
+    this -> deleteLater();
+    prev -> show();
+    return;
+}

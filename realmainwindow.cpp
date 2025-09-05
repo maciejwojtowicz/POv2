@@ -5,9 +5,8 @@
 #include "database.h"
 #include "encrypt.h"
 #include "accountinfo.h"
+#include "authorize.h"
 
-#include <QClipboard>
-#include <QDateTime>
 
 realMainWindow::realMainWindow(QString &l, QWidget *parent)
     : QWidget(parent), ui(new Ui::realMainWindow)
@@ -15,6 +14,25 @@ realMainWindow::realMainWindow(QString &l, QWidget *parent)
     ui -> setupUi(this);
 
     login = l;
+    loadModel();
+
+    ui -> date     -> setText("");
+    ui -> hour     -> setText("");
+    ui -> name     -> setText("");
+    ui -> login    -> setText("");
+    ui -> password -> setText("");
+    ui -> add      -> setText("");
+    ui -> message  -> setText("");
+    ui -> URL      -> setText("");
+}
+
+realMainWindow::~realMainWindow()
+{
+    delete ui;
+}
+
+
+void realMainWindow::loadModel(){
     dataBase dB(login);
     dB.open();
 
@@ -32,28 +50,25 @@ realMainWindow::realMainWindow(QString &l, QWidget *parent)
     ui -> tableView -> setColumnHidden(4, true);
     ui -> tableView -> setColumnHidden(6, true);
     ui -> tableView -> setColumnHidden(7, true);
+    ui -> tableView -> setDragDropMode(QAbstractItemView::NoDragDrop);
+    ui -> tableView -> setDragEnabled(false);
+    ui -> tableView -> setEditTriggers(QAbstractItemView::NoEditTriggers);
     ui -> tableView -> setRowHidden(0, true);
-    ui -> tableView -> verticalHeader() -> setVisible(false);
     ui -> tableView -> setSelectionMode(QAbstractItemView::SingleSelection);
     ui -> tableView -> setSelectionBehavior(QAbstractItemView::SelectRows);
-    ui -> tableView -> setDragEnabled(false);
-    ui -> tableView -> setDragDropMode(QAbstractItemView::NoDragDrop);
-    ui -> tableView -> setEditTriggers(QAbstractItemView::NoEditTriggers);
+    ui -> tableView -> verticalHeader() -> setVisible(false);
 
-    ui -> date     -> setText("");
-    ui -> hour     -> setText("");
-    ui -> name     -> setText("");
-    ui -> login    -> setText("");
-    ui -> password -> setText("");
-    ui -> add      -> setText("");
-    ui -> message  -> setText("");
+    ui -> showInfo       -> setEnabled(false);
+    ui -> copyPassword   -> setEnabled(false);
+    ui -> deletePassword -> setEnabled(false);
+
+    connect(ui -> tableView -> selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] {
+        ui -> showInfo       -> setEnabled(true);
+        ui -> copyPassword   -> setEnabled(true);
+        ui -> deletePassword -> setEnabled(true);
+    });
+    return;
 }
-
-realMainWindow::~realMainWindow()
-{
-    delete ui;
-}
-
 
 void realMainWindow::searchid()
 {
@@ -65,23 +80,25 @@ void realMainWindow::searchid()
     id = model -> data(model->index(row, 0)).toInt();
 
     qDebug() << "ID zaznaczonego wiersza to:" << id;
+    return;
 }
 
-void realMainWindow::on_pushButton_clicked()
+void realMainWindow::on_addPassword_clicked()
 {
     this -> close();
     addPassword *a = new addPassword(login, this);
     a -> show();
+    return;
 }
 
-void realMainWindow::on_pushButton_2_clicked()
+void realMainWindow::on_refresh_clicked()
 {
-    this -> close();
-    realMainWindow *w = new realMainWindow(login);
-    w -> show();
+    loadModel();
+    ui -> message -> setText("Lista odświeżona!");
+    return;
 }
 
-void realMainWindow::on_pushButton_3_clicked()
+void realMainWindow::on_copyPassword_clicked()
 {
     searchid();
 
@@ -100,16 +117,18 @@ void realMainWindow::on_pushButton_3_clicked()
 
     qDebug() << "skopiowane haslo:" << decryptedPassword;
     qDebug() << "temp haslo:" << tempPassword;
+    return;
 }
 
-void realMainWindow::on_pushButton_4_clicked()
+void realMainWindow::on_aboutAcc_clicked()
 {
     this -> close();
     accountInfo *w = new accountInfo(login, this);
-    w -> show();   
+    w -> show();
+    return;
 }
 
-void realMainWindow::on_pushButton_5_clicked()
+void realMainWindow::on_showInfo_clicked()
 {
     searchid();
     dataBase dB(login);
@@ -121,6 +140,7 @@ void realMainWindow::on_pushButton_5_clicked()
     QString login    = "Login";
     QString password = "Haslo";
     QString add      = "Dodatkowe";
+    QString URL      = "URL";
 
     ui -> date     -> setText("Data utworzenia: "      + dB.search(id, date    ));
     ui -> hour     -> setText("Godzina utworzenia: "   + dB.search(id, hour    ));
@@ -128,14 +148,28 @@ void realMainWindow::on_pushButton_5_clicked()
     ui -> login    -> setText("Login: "                + dB.search(id, login   ));
     ui -> password -> setText("Hasło: "                + dB.search(id, password));
     ui -> add      -> setText("Dodatkowe informacje: " + dB.search(id, add     ));
+    ui -> URL      -> setText("URL: "                  + dB.search(id, URL     ));
 
     qDebug() << "id " <<id;
     qDebug() << dB.search(id, date);
+    return;
 }
 
-void realMainWindow::on_pushButton_6_clicked()
+void realMainWindow::on_deletePassword_clicked()
 {
     searchid();
-    dataBase dB(login);
-    dB.deletePassword(id);
+
+    this -> hide();
+
+    authorize *au = new authorize(login, this);
+    au -> show();
+
+    connect(au, &authorize::authorized, this, [this](bool verified){
+        dataBase dB(login);
+        dB.deletePassword(id);
+        ui -> message -> setText("Hasło usunięte!");
+        loadModel();
+        this -> show();
+    });
+    return;
 }

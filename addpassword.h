@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QString>
+#include <QMessageBox>
 
 namespace Ui {
 class addPassword;
@@ -17,9 +18,9 @@ public:
     ~addPassword();
 
 private slots:
-    void on_pushButton_clicked();
-    void on_pushButton_2_clicked();
-    void on_pushButton_3_clicked();
+    void on_confirm_clicked();
+    void on_showPassword_clicked();
+    void on_cancel_clicked();
 
 private:
     Ui::addPassword *ui;
@@ -27,15 +28,15 @@ private:
 
     bool passwordVisible = false;
     int keyId = 1;
+
+    QByteArray xorPassword;
+
     QString path;
-
-
     QString name;
     QString login;
     QString password;
     QString repPassword;
     QString key;
-    QByteArray xorPassword;
     QString URL;
     QString addInfo;
 };
